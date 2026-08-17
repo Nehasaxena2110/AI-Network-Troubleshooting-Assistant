@@ -1,0 +1,33 @@
+VLAN TROUBLESHOOTING
+
+Problem: Devices in the same VLAN cannot communicate.
+
+Possible causes:
+- Incorrect VLAN assignment on switch ports.
+- VLAN does not exist on the switch.
+- Trunk link is not allowing the required VLAN.
+- Switch port is administratively down.
+- Incorrect native VLAN configuration.
+- VTP configuration problems in environments using VTP.
+
+Commands to check:
+show vlan brief
+show interfaces trunk
+show interfaces switchport
+show running-config interface <interface>
+show interfaces status
+
+Troubleshooting steps:
+1. Verify that the VLAN exists using show vlan brief.
+2. Verify that the correct access VLAN is assigned to the switch port.
+3. Check that the interface is up.
+4. Verify that the VLAN is allowed across trunk links.
+5. Check trunking status and native VLAN configuration.
+6. Verify end-device IP addressing and subnet configuration.
+
+Possible fixes:
+- Create the missing VLAN.
+- Assign the correct VLAN to the access port.
+- Allow the VLAN on the trunk.
+- Correct trunk or native VLAN configuration.
+- Enable the interface if it is administratively down.

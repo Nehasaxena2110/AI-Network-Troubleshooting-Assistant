@@ -1,0 +1,35 @@
+BGP ACTIVE STATE
+
+Meaning:
+BGP Active state means the router is trying to establish a TCP connection with the BGP neighbor. It does not necessarily mean the BGP process is completely down.
+
+Common causes:
+1. No IP reachability to the BGP neighbor.
+2. TCP port 179 is blocked.
+3. Incorrect neighbor IP address.
+4. Incorrect update-source configuration.
+5. Missing route to the neighbor.
+6. ACL or firewall blocking TCP port 179.
+7. Incorrect BGP configuration.
+8. EBGP multihop may be required when the neighbor is not directly connected.
+
+Useful commands:
+show ip bgp summary
+show ip bgp neighbors
+show ip route <neighbor-ip>
+ping <neighbor-ip>
+show access-lists
+show running-config | section router bgp
+
+Troubleshooting sequence:
+1. Verify the neighbor IP address.
+2. Check IP reachability using ping.
+3. Check the routing table for a route to the neighbor.
+4. Check whether TCP port 179 is reachable.
+5. Verify BGP neighbor configuration.
+6. Check update-source configuration.
+7. Check ACL or firewall rules.
+8. Check whether EBGP multihop is required.
+
+Important:
+Do not recommend configuration changes immediately. First gather diagnostic information and identify the likely cause.

@@ -1,0 +1,46 @@
+OSPF NEIGHBOR TROUBLESHOOTING
+
+OSPF neighbor states:
+Down
+Attempt
+Init
+2-Way
+ExStart
+Exchange
+Loading
+Full
+
+If an OSPF neighbor is stuck in Init:
+The router is receiving OSPF Hello packets from the neighbor, but the neighbor is not seeing its own router ID in the received Hello.
+
+Common causes:
+1. Unidirectional communication.
+2. ACL blocking OSPF packets.
+3. Network connectivity problems.
+4. Incorrect OSPF configuration.
+
+Useful commands:
+show ip ospf neighbor
+show ip ospf interface
+show ip ospf interface brief
+show ip route
+show running-config | section router ospf
+ping <neighbor-ip>
+
+If an OSPF neighbor is stuck in ExStart:
+Common causes include MTU mismatch, network connectivity issues, or problems with the OSPF adjacency.
+
+Useful commands:
+show ip ospf neighbor
+show ip ospf interface
+show interface <interface>
+show ip ospf database
+
+Troubleshooting sequence:
+1. Check the OSPF neighbor state.
+2. Check interface status.
+3. Verify IP connectivity.
+4. Check OSPF configuration.
+5. Check MTU.
+6. Check ACLs.
+7. Examine the OSPF database.
